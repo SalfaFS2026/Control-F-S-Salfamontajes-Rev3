@@ -255,7 +255,7 @@
         .bg-wait { background-color: #0b1220; color: white; }
         .stim-area { position: relative; width: 260px; height: 260px; display:flex; align-items:center; justify-content:center; }
         .fix-cross { font-size: 90px; font-weight: 300; color: rgba(255,255,255,0.85); line-height: 1; user-select:none; }
-        .stim-circle { width: 230px; height: 230px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff7b0, #facc15 55%, #eab308); box-shadow: 0 0 60px rgba(250,204,21,0.75); display:flex; align-items:center; justify-content:center; }
+        .stim-circle { width: 230px; height: 230px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff7b0, #facc15 55%, #eab308); box-shadow: 0 0 0 10px rgba(250,204,21,0.28); display:flex; align-items:center; justify-content:center; contain: layout paint; transform: translateZ(0); }
         .stim-circle span { font-size: 54px; font-weight: 900; color: #1f2937; font-variant-numeric: tabular-nums; }
         .stim-feedback { font-size: 54px; font-weight: 900; color: #fde047; font-variant-numeric: tabular-nums; }
         .stim-feedback.early { color: #f87171; font-size: 38px; }
@@ -372,7 +372,7 @@
 
         @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
 
-        #testScreen { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; display: none; flex-direction: column; justify-content: center; align-items: center; text-align: center; z-index: 100; user-select: none; }
+        #testScreen { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; display: none; flex-direction: column; justify-content: center; align-items: center; text-align: center; z-index: 100; user-select: none; -webkit-user-select: none; touch-action: none; -webkit-tap-highlight-color: transparent; }
         .bg-prep { background-color: #334155; color: white; }
         .bg-red { background-color: var(--salfa-red); color: white; }
         .bg-green { background-color: #16a34a; color: white; }
@@ -908,7 +908,7 @@
                         <tr><td>Herramienta</td><td>App web F&amp;S Salfamontajes (test psicomotor PVT-B + encuesta)</td></tr>
                         <tr><td>Proyecto</td><td>Ventiladores, Chuquicamata – Contrato CC-146</td></tr>
                         <tr><td>Responsable</td><td>Diego Moreno Merino, Jefe de Maquinaria y Servicios</td></tr>
-                        <tr><td>Versión</td><td id="fichaVersion">5.10.2 – noviembre 2026</td></tr>
+                        <tr><td>Versión</td><td id="fichaVersion">5.11 – diciembre 2026</td></tr>
                     </table>
                 </div>
 
@@ -939,9 +939,9 @@
                     <tr><td>Estímulo</td><td>Pantalla oscura con cruz (+) de fijación; aparece un círculo amarillo con contador de milisegundos. Al responder se muestra el tiempo 0,5 s</td><td>PVT (contador y retroalimentación) / tests de reacción con punto de fijación</td></tr>
                     <tr><td>Tiempo entre estímulos</td><td>Al azar, 2 a 5 segundos</td><td>PVT-B</td></tr>
                     <tr><td>Lapsus</td><td>Respuesta de 355 ms o más</td><td>PVT-B</td></tr>
-                    <tr><td>Falsa partida</td><td>Tocar antes del verde o en menos de 100 ms</td><td>PVT / PVT-B</td></tr>
+                    <tr><td>Falsa partida</td><td>Tocar antes del círculo o en menos de 100 ms</td><td>PVT / PVT-B</td></tr>
                     <tr><td>Somnolencia percibida</td><td>Escala KSS 1 a 9</td><td>Karolinska</td></tr>
-                    <tr><td>Retraso de pantalla</td><td>Se descuenta según calibración del equipo (máx. 120 ms)</td><td>Validación NASA táctil</td></tr>
+                    <tr><td>Retraso de pantalla</td><td>Se descuenta según calibración del equipo (máx. 200 ms)</td><td>Validación NASA táctil</td></tr>
                 </table>
 
                 <h2>5. Clasificación del resultado</h2>
@@ -966,7 +966,7 @@
                 </table>
 
                 <h2>7. Calibración de equipos</h2>
-                <p>Cada celular o tablet tiene un pequeño retraso propio de pantalla. Cada equipo se calibra una vez (45 segundos): la app compara el resultado con la referencia de una persona descansada (250 ms) y descuenta la diferencia en todos los tests de ese equipo. Si el equipo no está calibrado, el trabajador puede calibrarlo él mismo antes de su test; en ese caso la corrección tiene un tope de 90 ms, y si la calibra un supervisor, de 120 ms, para que nunca pueda esconder fatiga real. Si las respuestas son demasiado lentas, la app no calibra. Un equipo ya calibrado solo lo puede recalibrar un supervisor. La calibración se repite cada 60 días o si se borran los datos del navegador. Si un equipo no está calibrado, la app no descuenta nada (queda del lado más exigente).</p>
+                <p>Cada celular o tablet tiene un pequeño retraso propio de pantalla. Cada equipo se calibra una vez (45 segundos): la app compara el resultado con la referencia de una persona descansada (250 ms) y descuenta la diferencia en todos los tests de ese equipo. Si el equipo no está calibrado, el trabajador puede calibrarlo él mismo antes de su test; en ese caso la corrección tiene un tope de 90 ms, y si la calibra un supervisor, de 200 ms (hay celulares Android con pantalla o táctil lentos), para que nunca pueda esconder fatiga real. Si las respuestas son demasiado lentas, la app no calibra. Un equipo ya calibrado solo lo puede recalibrar un supervisor. La calibración se repite cada 60 días o si se borran los datos del navegador. Si un equipo no está calibrado, la app no descuenta nada (queda del lado más exigente).</p>
 
                 <h2>8. Registro y control</h2>
                 <ul>
@@ -2281,11 +2281,11 @@
         const back = () => { hideAllViews(); if (isAdminLevel(currentUser)) showAdminDashboard(); else showQuiz(); };
 
         if (valid.length < CALIB_MIN_VALID) {
-            alert(`No se pudo calibrar: hubo solo ${valid.length} respuestas válidas (se necesitan ${CALIB_MIN_VALID}). Repite la calibración tocando apenas aparezca el verde.`);
+            alert(`No se pudo calibrar: hubo solo ${valid.length} respuestas válidas (se necesitan ${CALIB_MIN_VALID}). Repite la calibración tocando apenas aparezca el círculo.`);
             return back();
         }
         if (falseStarts >= 3) {
-            alert(`No se pudo calibrar: hubo ${falseStarts} toques antes del verde. Repite la calibración sin adelantarte.`);
+            alert(`No se pudo calibrar: hubo ${falseStarts} toques antes del círculo. Repite la calibración sin adelantarte.`);
             return back();
         }
         const mid = Math.floor(valid.length / 2);
@@ -2295,6 +2295,10 @@
         // una calibración hecha con sueño no pueda esconder fatiga.
         const maxOffset = isAdminLevel(currentUser) ? CALIB_MAX_OFFSET_MS : CALIB_SELF_MAX_OFFSET_MS;
 
+        if (offset > maxOffset && !isAdminLevel(currentUser) && offset <= CALIB_MAX_OFFSET_MS) {
+            alert(`Este celular responde más lento de lo normal (mediana ${median} ms).\n\nPídele a tu supervisor que calibre este equipo con su cuenta: el supervisor puede corregir celulares más lentos.`);
+            return back();
+        }
         if (offset > maxOffset) {
             alert(`No se pudo calibrar: las respuestas fueron muy lentas (mediana ${median} ms). Debe calibrar una persona descansada y concentrada. Si el problema sigue, este celular puede ser demasiado lento para el test.`);
             return back();
@@ -2593,7 +2597,7 @@
     // estímulo o respuesta en menos de 100 ms.
     const PVT_DURATION_S = 90;
     // Versión visible de la app (cambiar en cada publicación)
-    const APP_VERSION = '5.10.2 · 13-11-2026';
+    const APP_VERSION = '5.11 · 03-12-2026';
     const PVT_PREP_S = 5;
     const PVT_ISI_MIN_MS = 2000;
     const PVT_ISI_MAX_MS = 5000;
@@ -2616,7 +2620,7 @@
     const QUIZ_PREFIX = 'Cuestionario: ';   // modo demostración (solo superadministrador)
     let trialLog = [];
     const CALIB_REFERENCE_MS = 250;
-    const CALIB_MAX_OFFSET_MS = 120;
+    const CALIB_MAX_OFFSET_MS = 200;   // supervisor (celulares lentos)
     const CALIB_SELF_MAX_OFFSET_MS = 90;
     const CALIB_MIN_VALID = 8;
     const CALIB_VIGENCIA_DIAS = 60;
@@ -4298,6 +4302,10 @@
         if (!MODO_MARCHA_BLANCA && getBlockState(currentUser.rut).state !== 'LIBRE') {
             checkCanTakeTest();
             return;
+        }
+        if (!calibStatus().ok) {
+            const cal = confirm('ESTE CELULAR NO ESTÁ CALIBRADO\n\n' + calibStatus().text + '\n\nCada celular tiene su propio retraso de pantalla. Sin calibrar, los tiempos pueden salir más lentos de lo real.\n\nAceptar: calibrar ahora (45 segundos) y después rendir el test.\nCancelar: rendir el test sin calibrar.');
+            if (cal) { startCalibration(); return; }
         }
         testMode = 'test';
         requestFullScreen();
